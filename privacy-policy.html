@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unspooled Privacy Policy</title>
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+  <meta name="description" content="Privacy policy for Unspooled, an offline-first Android filament inventory app.">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f7f7f5;
+      --card: #ffffff;
+      --text: #1c1e21;
+      --muted: #5f666d;
+      --border: #d9dde1;
+      --accent: #b87816;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141519;
+        --card: #1c1e24;
+        --text: #f0f2f4;
+        --muted: #aeb6bd;
+        --border: #333a41;
+        --accent: #E5A037;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      width: min(820px, calc(100% - 32px));
+      margin: 40px auto;
+      padding: clamp(24px, 5vw, 48px);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; }
+    h2 { margin: 2rem 0 0.6rem; font-size: 1.3rem; line-height: 1.25; }
+    p, li { font-size: 1rem; }
+    .updated { color: var(--muted); margin-top: 0; }
+    .summary {
+      border-left: 4px solid var(--accent);
+      padding: 4px 0 4px 16px;
+      margin: 24px 0;
+    }
+    a { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { font-weight: 650; }
+    footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); }
+    @media (max-width: 560px) {
+      main { margin: 16px auto; }
+      th, td { padding: 8px; }
+    }
+    .back a { color: var(--accent); text-decoration: none; }
+    .back a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+<main>
+    <p class="back"><a href="./">&larr; Back to Unspooled</a> &middot; <a href="./help.html">Help &amp; Setup Guide</a></p>
+    <h1>Unspooled Privacy Policy</h1>
+    <p class="updated">Effective date: December 24, 2026</p>
+
+    <div class="summary">
+      <p><strong>Short version:</strong> Unspooled is an offline-first filament inventory app. Your inventory data is stored locally on your Android device. Unspooled does not require a cloud login, and the developer does not operate a cloud service that receives your filament inventory.</p>
+    </div>
+
+    <p>This Privacy Policy explains how Unspooled (“we,” “us,” or “the developer”) handles information in connection with the Unspooled Android app (the “App”).</p>
+
+    <h2>1. Data stored on your device</h2>
+    <p>Unspooled stores the information you enter or create in the App in a local Room database on your device. Depending on which features you use, this may include:</p>
+    <ul>
+      <li>Filament and spool inventory records, including brand, material, color, swatches, quantity, and remaining amount;</li>
+      <li>Barcode values and label identifiers you scan or create, including NFC/QR label information;</li>
+      <li>Photos you choose to attach to spool records;</li>
+      <li>Drying logs, print usage logs, tool assignments, notes, and calculator inputs and results;</li>
+      <li>App settings and preferences; and</li>
+      <li>Local-network connection details you enter for your own printer or PC Web Companion, such as a local IP address and any access code or credential required by your device.</li>
+    </ul>
+    <p>This inventory data stays on your device unless you choose to share, export, back up, or transfer it using features or services outside the App. We do not receive your inventory database.</p>
+
+    <h2>2. No cloud account required</h2>
+    <p>Unspooled does not require you to create an account with the developer or sign in to a developer-operated cloud service to manage your filament inventory.</p>
+
+    <h2>3. Camera</h2>
+    <p>If you grant camera permission, Unspooled uses the camera only for features you start, such as scanning UPC/barcodes and taking or scanning photos for spool records. Camera images are processed for those features on your device. A photo is stored only when it is part of a record or file you choose to save in the App.</p>
+    <p>You can deny or revoke camera permission in Android Settings. Barcode and camera-based photo features will not work without it, but you can still use parts of the App that do not need the camera.</p>
+
+    <h2>4. NFC and QR labels</h2>
+    <p>Unspooled may read or write NFC tags and generate or scan QR codes so a physical spool label can be linked to a record in your local inventory. Label data is used to identify the corresponding spool in the App. Anyone who can read a label may be able to see the information encoded on that label, so do not put sensitive personal information on a label.</p>
+
+    <h2>5. Local Wi-Fi printer sync and PC Web Companion</h2>
+    <p>Some optional features use your local Wi-Fi network (LAN):</p>
+    <ul>
+      <li><strong>Printer sync:</strong> If you enable it, Unspooled communicates over your LAN with a compatible printer that you select and configure, including through MQTT/FTPS where supported by that printer.</li>
+      <li><strong>PC Web Companion:</strong> If you enable it, Unspooled makes a local web interface available so a computer on the same network can work with your inventory.</li>
+    </ul>
+    <p>These features are intended to communicate with your own devices on your own local network, not to upload your inventory to the developer. Because they operate on a local network, other devices or people with access to that network may be able to discover or attempt to connect to local services while they are enabled. Use these features only on a network you trust, protect your Wi-Fi and printer access codes, and turn the Web Companion off when you are not using it.</p>
+    <p>Your printer manufacturer’s firmware, software, and cloud services—if you separately enable them—are governed by that manufacturer’s privacy policy, not this one.</p>
+
+    <h2>6. Purchases</h2>
+    <p>Unspooled offers a free tier and an optional one-time Pro unlock. Purchases are processed by Google Play. Google may collect and process payment, account, tax, fraud-prevention, and transaction information under Google’s privacy policy. The App receives purchase-status information needed to unlock Pro features and restore your purchase. We do not receive or store your full payment-card details.</p>
+
+    <h2>7. Affiliate links</h2>
+    <p>Unspooled may contain affiliate links to third-party retailers or filament brands, including Amazon Associates, Overture 3D, and eSUN.</p>
+    <p><strong>Affiliate disclosure:</strong> As an Amazon Associate, Unspooled earns from qualifying purchases. If you click an affiliate link and make a purchase, the developer may earn a commission at no extra cost to you.</p>
+    <p>Affiliate links open third-party websites or apps. Those third parties may collect information about your visit or purchase—such as the referring link, device/browser information, cookies or similar identifiers, and order attribution information—under their own privacy policies. We do not control those third-party services. Review the privacy policy of any retailer or brand before purchasing.</p>
+
+    <h2>8. Sharing and exports</h2>
+    <p>If you use Android sharing, file export, backup, or device-transfer features, the information you select will be sent to the app, person, storage location, or service you choose. That recipient’s handling of the information is outside our control.</p>
+
+    <h2>9. Device backups</h2>
+    <p>Android and device manufacturers may offer backup, restore, or device-to-device transfer services. Depending on your device settings and the App’s backup configuration, local App data may be copied by those services to your Google account or another device. The developer does not receive that backup. You can review backup controls in your Android Settings.</p>
+
+    <h2>10. Permissions</h2>
+    <table>
+      <thead>
+        <tr><th>Access</th><th>Why Unspooled may request it</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Camera</td><td>Scan UPC/barcodes and take or scan spool photos.</td></tr>
+        <tr><td>NFC</td><td>Read or write NFC spool labels, if you use that feature.</td></tr>
+        <tr><td>Local network / Wi-Fi</td><td>Connect to your own compatible printer and provide the optional PC Web Companion on your LAN.</td></tr>
+        <tr><td>Photos or files</td><td>Let you select a photo or file you choose to attach, import, or export, where supported.</td></tr>
+        <tr><td>Notifications</td><td>Show App notifications you enable, where supported.</td></tr>
+      </tbody>
+    </table>
+    <p>Optional permissions are requested for the related feature. You can change permissions in Android Settings, although the related feature may stop working.</p>
+
+    <h2>11. Data retention and deletion</h2>
+    <p>Your local inventory remains on your device until you delete records in the App, clear the App’s storage, or uninstall the App. Uninstalling the App normally removes its local database from the device, subject to any backup or exported copy you previously made. Because we do not hold your inventory on a developer server, we cannot delete or recover a local database for you.</p>
+    <p>Purchase records held by Google Play are retained under Google’s policies and applicable law. Information collected by affiliate retailers is retained under those retailers’ policies.</p>
+
+    <h2>12. Children’s privacy</h2>
+    <p>Unspooled is a general-purpose inventory tool and is not directed to children under 13. We do not knowingly collect personal information from children through a developer-operated service. If you believe a child has provided personal information to us directly, contact us using the address below.</p>
+
+    <h2>13. Security</h2>
+    <p>Keeping inventory on your device reduces the need to transmit it, but no device or local network is perfectly secure. Use a screen lock, keep Android and the App updated, protect printer access codes, and use local-network features only on trusted Wi-Fi.</p>
+
+    <h2>14. Changes to this policy</h2>
+    <p>We may update this Privacy Policy when the App’s features or legal requirements change. The updated version will be posted on this page with a new effective date. Material changes should also be reflected in the App’s Google Play listing and Data safety information.</p>
+
+    <h2>15. Contact</h2>
+    <p>Questions about this Privacy Policy can be sent to:</p>
+    <p>Unspooled<br>
+    Email: <a href="mailto:unspooledapp@proton.me">unspooledapp@proton.me</a></p>
+
+    <footer>
+      <p>Unspooled is an independent app and is not affiliated with, sponsored by, or endorsed by any printer or filament manufacturer. Product and company names are trademarks of their respective owners.</p>
+    </footer>
+  </main>
+</body>
+</html>

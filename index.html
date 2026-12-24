@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unspooled — Offline 3D Filament Inventory</title>
+<meta name="description" content="Unspooled is an offline-first Android filament inventory app: UPC scanning, NFC/QR spool labels, local Wi-Fi printer sync, tool-changer support, print cost calculator, and a PC Web Companion. No cloud login required.">
+<meta property="og:title" content="Unspooled — Offline 3D Filament Inventory">
+<meta property="og:description" content="Offline-first Android filament inventory with barcode scanning, NFC/QR labels, local Wi-Fi printer sync, and a PC Web Companion.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://airjuggle.github.io/unspooled-site/">
+<meta property="og:image" content="https://airjuggle.github.io/unspooled-site/og-card-1200x630.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link rel="apple-touch-icon" href="./icon-512.png">
+<style>
+  :root{
+    --bg:#141519; --card:#1C1E24; --card2:#22242c; --gold:#E5A037;
+    --text:#F4F1EA; --muted:#b8b4aa; --line:#2e3038; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--gold)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{padding:22px 0;border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.14em;font-size:1.05rem}
+  .brand svg{flex:none}
+  nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:.95rem}
+  nav a:hover,nav a:focus{color:var(--gold)}
+  .hero{padding:72px 0 56px;text-align:center}
+  .eyebrow{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;font-weight:700;margin:0 0 14px}
+  h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.08;margin:0 0 18px;letter-spacing:.01em}
+  h1 .gold{color:var(--gold)}
+  .lede{max-width:680px;margin:0 auto 30px;color:var(--muted);font-size:1.13rem}
+  .cta{display:inline-block;background:var(--gold);color:#141519;font-weight:800;
+    padding:14px 28px;border-radius:999px;text-decoration:none;font-size:1rem;
+    border:2px solid var(--gold)}
+  .cta[aria-disabled="true"]{cursor:default}
+  .cta-note{display:block;margin-top:12px;color:var(--muted);font-size:.9rem}
+  .swatches{display:flex;gap:8px;justify-content:center;margin:38px 0 0}
+  .swatches span{width:34px;height:10px;border-radius:5px;display:block}
+  section{padding:48px 0}
+  h2{font-size:clamp(1.6rem,3.5vw,2.2rem);margin:0 0 8px}
+  .sub{color:var(--muted);max-width:640px;margin:0 0 30px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .card .icon{width:44px;height:44px;border-radius:12px;background:var(--card2);
+    display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .card h3{margin:0 0 8px;font-size:1.08rem}
+  .card p{margin:0;color:var(--muted);font-size:.96rem}
+  .privacy{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);
+    border-radius:var(--radius);padding:28px}
+  .privacy p{color:var(--muted);margin:0 0 12px}
+  .privacy p:last-child{margin-bottom:0}
+  .pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .price-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .price-card.pro{border-color:var(--gold)}
+  .price-card .tier{letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:var(--muted);margin:0 0 10px}
+  .price-card.pro .tier{color:var(--gold)}
+  .price{font-size:2.2rem;font-weight:800;margin:0 0 4px}
+  .price small{font-size:.95rem;color:var(--muted);font-weight:500}
+  .price-card ul{margin:16px 0 0;padding-left:20px;color:var(--muted)}
+  .price-card li{margin:6px 0}
+  footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:.92rem}
+  footer .cols{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer a{color:var(--muted)}
+  footer a:hover,footer a:focus{color:var(--gold)}
+  .fineprint{margin-top:22px;font-size:.85rem}
+  @media (max-width:560px){
+    .hero{padding:48px 0 40px}
+    nav a{margin-left:14px}
+    section{padding:36px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <!-- Spool mark -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="36" height="41" viewBox="29 29 50 57" role="img" aria-label="Unspooled logo"><path d="M43.33,73.24A22,22 0 1 1 64.67,73.24" fill="none" stroke="#F4F4F6" stroke-width="3.4" stroke-linecap="butt"/><path d="M54,46A8,8 0 1 1 54,62A8,8 0 1 1 54,46" fill="none" stroke="#F4F4F6" stroke-width="2.6"/><path d="M48.2,69.2h11.6L54,84.2z" fill="#E5A037"/></svg>
+      <span style="color:#E5A037">UN</span>SPOOLED
+    </div>
+    <nav aria-label="Page">
+      <a href="#features">Features</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#pricing">Pricing</a>
+      <a href="./help.html">Help</a>
+      <a href="./privacy-policy.html">Privacy Policy</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <p class="eyebrow">Offline-first Android app</p>
+    <h1>Know every spool<br>you <span class="gold">own.</span></h1>
+    <p class="lede">Unspooled tracks your 3D-printer filament inventory entirely on your
+      phone — scan spools in, label the shelf, log drying and print usage, and sync
+      with your printer over your own Wi-Fi. No cloud account. No login. Your shelf,
+      your data.</p>
+    <a class="cta" href="#" aria-disabled="true">Coming Soon on Google Play</a>
+    <span class="cta-note">Free for up to 15 spools &middot; Pro is a one-time unlock, no subscription</span>
+    <div class="swatches" aria-hidden="true">
+      <span style="background:#E5A037"></span><span style="background:#c94f4f"></span>
+      <span style="background:#4f7dc9"></span><span style="background:#57a773"></span>
+      <span style="background:#8a63c9"></span><span style="background:#F4F1EA"></span>
+      <span style="background:#3a3d47"></span>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Built for a real filament shelf</h2>
+      <p class="sub">Everything works offline. Optional local-network features talk only
+        to devices on your own Wi-Fi.</p>
+      <div class="grid">
+
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E5A037" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+          <h3>100% offline inventory</h3>
+          <p>Your spool library lives in a local database on your phone. No cloud
+            login is required, and the core inventory works with no connection at all.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E5A037" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M7 8v8M10.5 8v8M14 8v8M17 8v8"/></svg></div>
+          <h3>UPC barcode scanning</h3>
+          <p>Scan a spool's barcode to add it with less typing, with multi-color
+            swatches for filament that is more than one color.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E5A037" stroke-width="2" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0M8 15.5a5.5 5.5 0 0 1 8 0"/><circle cx="12" cy="18.5" r="1.4" fill="#E5A037" stroke="none"/></svg></div>
+          <h3>Local Wi-Fi Bambu Lab sync</h3>
+          <p>Optional sync with a compatible Bambu Lab printer over your home network
+            using MQTT/FTPS — on your LAN, not through a developer cloud.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E5A037" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M6.5 9h0M17.5 9h0" stroke-width="3"/></svg></div>
+          <h3>Tool-changer support</h3>
+          <p>Assign spools to tools and slots so multi-material setups stay straight
+            about which filament is loaded where.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E5A037" stroke-width="2" stroke-linecap="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.4" fill="#E5A037" stroke="none"/></svg></div>
+          <h3>NFC / QR spool labels</h3>
+          <p>Label physical spools with NFC tags or QR codes, then scan a label to
+            jump straight back to the right record.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E5A037" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h0M12 12h0M15.5 12h0M8.5 15.5h0M12 15.5h0M15.5 15.5h0" stroke-width="2.6"/></svg></div>
+          <h3>Print Cost &amp; Profit Calculator</h3>
+          <p>Estimate material cost and profit with your own numbers before you quote
+            or sell a print.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E5A037" stroke-width="2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4"/></svg></div>
+          <h3>PC Web Companion</h3>
+          <p>Work with your inventory from a computer browser on the same local
+            network — handy for bigger edits at the desk.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E5A037" stroke-width="2" stroke-linecap="round"><path d="M12 3.5c2.8 3.6 5.5 6.9 5.5 10a5.5 5.5 0 1 1-11 0c0-3.1 2.7-6.4 5.5-10Z"/></svg></div>
+          <h3>Drying &amp; usage logs</h3>
+          <p>Log when a spool was last dried and how print usage changes your
+            inventory over time.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <h2>Your inventory stays yours</h2>
+      <p class="sub">Offline-first is the design, not a marketing line.</p>
+      <div class="privacy">
+        <p><strong>On-device by default.</strong> Spool records, logs, photos, and
+          settings are stored locally on your Android phone. Unspooled does not
+          require a cloud account for your inventory.</p>
+        <p><strong>Camera only when you scan.</strong> Camera access is used for
+          barcode and photo scanning that you start.</p>
+        <p><strong>Local network only.</strong> Optional printer sync and the PC Web
+          Companion communicate with your own devices on your own Wi-Fi.</p>
+        <p>Read the full details in the <a href="./privacy-policy.html">Unspooled
+          Privacy Policy</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Simple pricing</h2>
+      <p class="sub">Start free. Unlock Pro once — no subscription.</p>
+      <div class="pricing">
+        <article class="price-card">
+          <p class="tier">Free</p>
+          <p class="price">$0</p>
+          <ul>
+            <li>Track up to 15 spools</li>
+            <li>Offline inventory &amp; UPC scanning</li>
+            <li>Drying &amp; print usage logs</li>
+          </ul>
+        </article>
+        <article class="price-card pro">
+          <p class="tier">Pro &middot; one-time unlock</p>
+          <p class="price">$6.99 <small>regular price</small></p>
+          <ul>
+            <li>Larger spool library beyond the free tier</li>
+            <li>$4.99 launch promotion for a limited time</li>
+            <li>No subscription — pay once through Google Play</li>
+          </ul>
+        </article>
+      </div>
+      <p class="sub" style="margin-top:18px">Prices may vary by country; the price
+        shown in Google Play at purchase is the price that applies.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <strong style="color:var(--text);letter-spacing:.14em"><span style="color:#E5A037">UN</span>SPOOLED</strong><br>
+        Offline 3D filament inventory for Android.
+      </div>
+      <div>
+        <a href="./help.html">Setup &amp; Troubleshooting Guide</a><br>
+        <a href="./privacy-policy.html">Privacy Policy</a><br>
+        Support: unspooledapp@proton.me
+      </div>
+    </div>
+    <p class="fineprint">
+      Affiliate disclosure: Unspooled may include affiliate links to Amazon,
+      Overture 3D, and eSUN. As an Amazon Associate, Unspooled earns from qualifying
+      purchases. Buying through an affiliate link may earn a commission at no extra
+      cost to you.<br><br>
+      Unspooled is an independent app developed by Unspooled. It is not affiliated
+      with, sponsored by, or endorsed by any printer or filament manufacturer. All
+      product and company names are trademarks of their respective owners and are
+      used only to describe compatibility or linked products.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
