@@ -24,7 +24,7 @@
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     line-height:1.6;-webkit-font-smoothing:antialiased}
   a{color:var(--gold)}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
   header{padding:22px 0;border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.14em;font-size:1.05rem}
@@ -46,12 +46,13 @@
   section{padding:48px 0}
   h2{font-size:clamp(1.6rem,3.5vw,2.2rem);margin:0 0 8px}
   .sub{color:var(--muted);max-width:760px;margin:0 0 30px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-  .card .icon{width:44px;height:44px;border-radius:12px;background:var(--card2);
-    display:flex;align-items:center;justify-content:center;margin-bottom:14px}
-  .card h3{margin:0 0 8px;font-size:1.08rem}
-  .card p{margin:0;color:var(--muted);font-size:.96rem}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius);padding:22px 20px;display:flex;flex-direction:column;box-shadow:inset 0 1px 0 rgba(255,255,255,0.04);transition:border-color .15s ease}
+  .card:hover{border-color:rgba(229,160,55,0.35)}
+  .card .icon{width:38px;height:38px;border-radius:10px;background:rgba(229,160,55,0.10);
+    display:flex;align-items:center;justify-content:center;flex:none}
+  .card h3{margin:14px 0 8px;font-size:1rem;white-space:nowrap}
+  .card p{margin:0;color:#A7ADBA;font-size:.9rem;line-height:1.5}
   .privacy{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);
     border-radius:var(--radius);padding:28px}
   .privacy p{color:var(--muted);margin:0 0 12px}
@@ -70,7 +71,9 @@
   footer a{color:var(--muted)}
   footer a:hover,footer a:focus{color:var(--gold)}
   .fineprint{margin-top:22px;font-size:.85rem}
+  @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:560px){
+    .grid{grid-template-columns:1fr}
     .hero{padding:48px 0 40px}
     nav a{margin-left:14px}
     section{padding:36px 0}
@@ -125,59 +128,49 @@
                 <article class="card">
           <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E5A037" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
           <h3>100% offline inventory</h3>
-          <p>Your spool library lives locally on your phone. No cloud login required,
-            and core inventory works with no connection at all.</p>
+          <p>Your entire spool library stays on your phone. No cloud account required, and core tracking works completely offline.</p>
         </article>
 
         <article class="card">
           <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E5A037" stroke-width="2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4"/></svg></div>
           <h3>PC Web Companion</h3>
-          <p>Manage spools, printer slots, and print costs from any desktop browser
-            over your home Wi-Fi — PIN-locked, no cloud account. Install it from
-            Chrome or Edge as a standalone Desktop App (PWA), no .exe needed.</p>
+          <p>Manage spools, slots, and print costs from any desktop browser on home Wi-Fi — PIN-locked and installable as a Desktop App.</p>
         </article>
 
         <article class="card">
           <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E5A037" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M7 8v8M10.5 8v8M14 8v8M17 8v8"/></svg></div>
           <h3>UPC barcode scanning</h3>
-          <p>Scan a spool's barcode to add it with less typing, with multi-color
-            swatches for filament that is more than one color.</p>
+          <p>Scan filament boxes to add rolls in seconds, with full dual- and multi-color swatch support built in.</p>
         </article>
 
         <article class="card">
           <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E5A037" stroke-width="2" stroke-linecap="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.4" fill="#E5A037" stroke="none"/></svg></div>
           <h3>NFC &amp; QR spool labels</h3>
-          <p>Label physical spools with NFC tags or QR codes, then scan a label to
-            jump straight back to the right record.</p>
+          <p>Tag physical spools with NFC or printable QR labels, then scan to jump straight to that roll.</p>
         </article>
 
         <article class="card">
           <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E5A037" stroke-width="2" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0M8 15.5a5.5 5.5 0 0 1 8 0"/><circle cx="12" cy="18.5" r="1.4" fill="#E5A037" stroke="none"/></svg></div>
           <h3>Local printer sync</h3>
-          <p>Live printer status over your home Wi-Fi, automatic filament deduction
-            from finished prints, and log prints directly from a printer's USB drive
-            or SD card — no cloud account required.</p>
+          <p>Live Wi-Fi status, auto filament deduction on finished prints, and direct USB or SD-card print logging — zero cloud needed.</p>
         </article>
 
         <article class="card">
           <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E5A037" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M6.5 9h0M17.5 9h0" stroke-width="3"/></svg></div>
           <h3>Tool-changer support</h3>
-          <p>Assign spools to tools and slots so multi-material setups stay straight
-            about which filament is loaded where.</p>
+          <p>Assign spools to individual AMS slots or toolheads so multi-material setups always stay accurate.</p>
         </article>
 
         <article class="card">
           <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E5A037" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h0M12 12h0M15.5 12h0M8.5 15.5h0M12 15.5h0M15.5 15.5h0" stroke-width="2.6"/></svg></div>
           <h3>Print cost calculator</h3>
-          <p>Estimate material cost and profit with your own numbers before you quote
-            or sell a print.</p>
+          <p>Factor in filament, power, waste, and markup to price prints accurately before you quote or sell.</p>
         </article>
 
         <article class="card">
           <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E5A037" stroke-width="2" stroke-linecap="round"><path d="M12 3.5c2.8 3.6 5.5 6.9 5.5 10a5.5 5.5 0 1 1-11 0c0-3.1 2.7-6.4 5.5-10Z"/></svg></div>
           <h3>Drying &amp; usage logs</h3>
-          <p>Log drying and print usage, with visual charts and a filterable print
-            history showing how inventory changes over time.</p>
+          <p>Track drying dates and filament usage with visual donut charts and a filterable print history.</p>
         </article>
 
       </div>
